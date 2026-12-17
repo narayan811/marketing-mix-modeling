@@ -28,14 +28,30 @@ def _spend_patterns(rng, n):
         i += on + rng.integers(2, 6)
     # Search is always on and leans into high-demand weeks.
     search = rng.gamma(6, 1, size=n) * (0.9 + 0.2 * q4)
-    # Social is steady with random week-to-week changes.
-    social = rng.gamma(6, 1, size=n)
+    # Social is always on but swings a lot week to week (campaign pushes).
+    social = rng.gamma(2.5, 1, size=n)
     # Print is occasional (about 40% of weeks).
     print_ = rng.gamma(4, 1, size=n) * (rng.random(n) < 0.4)
 
     raw = {"tv": tv, "search": search, "social": social, "print": print_}
     # Rescale each channel to its target average weekly spend (in thousands).
     return {ch: x * C.TRUE_PARAMS[ch]["mean_spend"] / x.mean() for ch, x in raw.items()}
+
+
+def true_media_sales(spend_by_ch):
+    """Total media-driven sales under the TRUE parameters (for validating recommendations)."""
+    total = 0.0
+    for ch in C.CHANNELS:
+        p = C.TRUE_PARAMS[ch]
+        total += (p["beta"] * hill(adstock(spend_by_ch[ch], p["decay"]), p["half_sat"])).sum()
+    return float(total)
+
+
+def _true_marginal_roi(spend, p):
+    """Extra sales per unit of spend from a 1% increase in the whole spend plan."""
+    def sales(x):
+        return (p["beta"] * hill(adstock(x, p["decay"]), p["half_sat"])).sum()
+    return float((sales(spend * 1.01) - sales(spend)) / (0.01 * spend.sum()))
 
 
 def simulate(seed=C.RANDOM_STATE):
@@ -70,6 +86,7 @@ def simulate(seed=C.RANDOM_STATE):
         "noise_sd": C.NOISE_SD,
         "media_contribution_total": {ch: float(contributions[ch].sum()) for ch in C.CHANNELS},
         "roi": {ch: float(contributions[ch].sum() / spend[ch].sum()) for ch in C.CHANNELS},
+        "marginal_roi": {ch: _true_marginal_roi(spend[ch], C.TRUE_PARAMS[ch]) for ch in C.CHANNELS},
     }
     return df, truth
 

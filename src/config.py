@@ -36,6 +36,9 @@ NOISE_SD = 8.0
 
 # ---- Modelling ------------------------------------------------------------
 DECAY_GRID = [round(0.1 * i, 1) for i in range(0, 10)]           # 0.0 ... 0.9
-HALF_SAT_GRID = [0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0]             # x mean adstocked spend
+# Half-saturation point, as a multiple of the channel's mean adstocked spend. Values below
+# 0.5 would mean the channel sits on the flat part of its curve almost every week, which
+# makes its effect indistinguishable from the intercept, so the grid starts at 0.5.
+HALF_SAT_GRID = [0.5, 0.75, 1.0, 1.5, 2.0, 3.0]
 CONTROLS = ["trend", "season_sin", "season_cos", "promo", "price_index"]
 HOLDOUT_WEEKS = 13                 # last quarter held out to check forecasts
