@@ -1,0 +1,78 @@
+{
+  "model_comparison": {
+    "Raw spend (baseline)": {
+      "r2_train": 0.9415,
+      "adj_r2_train": 0.935,
+      "aic": 743.7937,
+      "holdout_mape_pct": 1.6215,
+      "holdout_rmse": 15.4678,
+      "holdout_r2": 0.266
+    },
+    "+ Adstock": {
+      "r2_train": 0.972,
+      "adj_r2_train": 0.9689,
+      "aic": 676.6377,
+      "holdout_mape_pct": 1.4483,
+      "holdout_rmse": 15.3298,
+      "holdout_r2": 0.279
+    },
+    "+ Adstock + saturation": {
+      "r2_train": 0.9856,
+      "adj_r2_train": 0.984,
+      "aic": 616.227,
+      "holdout_mape_pct": 0.9142,
+      "holdout_rmse": 9.0313,
+      "holdout_r2": 0.7498
+    }
+  },
+  "chosen_decay": {
+    "tv": 0.7,
+    "search": 0.2,
+    "social": 0.0,
+    "print": 0.6
+  },
+  "true_decay": {
+    "tv": 0.7,
+    "search": 0.2,
+    "social": 0.4,
+    "print": 0.3
+  },
+  "half_saturation_multiple": {
+    "tv": 0.5,
+    "search": 3.0,
+    "social": 0.5,
+    "print": 3.0
+  },
+  "half_saturation_abs": {
+    "tv": 66.14,
+    "search": 74.82,
+    "social": 7.5,
+    "print": 58.31
+  },
+  "final_model": {
+    "r2": 0.9862,
+    "adj_r2": 0.9848
+  },
+  "diagnostics": {
+    "durbin_watson": 1.9522,
+    "jarque_bera_p": 0.7164,
+    "residual_skew": 0.033,
+    "residual_kurtosis": 2.5858,
+    "breusch_pagan_p": 0.9164,
+    "ljung_box_lag4_p": 0.1969
+  },
+  "diagnostic_verdicts": [
+    "Durbin-Watson 1.95: no meaningful autocorrelation (close to 2)",
+    "Ljung-Box (4 lags) p=0.20: no leftover weekly pattern",
+    "Breusch-Pagan p=0.92: constant variance (homoscedastic)",
+    "Jarque-Bera p=0.72: residuals consistent with normal",
+    "Max VIF 2.2 (price_index): no harmful multicollinearity"
+  ],
+  "max_vif": 2.22,
+  "budget": {
+    "media_sales_current": 13050.16,
+    "media_sales_optimal": 13621.3,
+    "uplift_pct": 4.38,
+    "true_uplift_pct": 0.22
+  }
+}

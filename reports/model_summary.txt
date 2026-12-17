@@ -1,0 +1,35 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                  sales   R-squared:                       0.986
+Model:                            OLS   Adj. R-squared:                  0.985
+Method:                 Least Squares   F-statistic:                     744.6
+Date:                Thu, 17 Dec 2026   Prob (F-statistic):           2.88e-83
+Time:                        11:26:25   Log-Likelihood:                -346.61
+No. Observations:                 104   AIC:                             713.2
+Df Residuals:                      94   BIC:                             739.7
+Df Model:                           9                                         
+Covariance Type:            nonrobust                                         
+===============================================================================
+                  coef    std err          t      P>|t|      [0.025      0.975]
+-------------------------------------------------------------------------------
+const        1211.4775     62.323     19.439      0.000    1087.735    1335.220
+trend           0.8270      0.030     27.644      0.000       0.768       0.886
+season_sin    -37.1696      1.436    -25.880      0.000     -40.021     -34.318
+season_cos      0.5604      1.035      0.542      0.589      -1.494       2.615
+promo          38.3755      2.926     13.117      0.000      32.567      44.184
+price_index    -6.9458      0.633    -10.971      0.000      -8.203      -5.689
+tv            110.0654      5.462     20.150      0.000      99.220     120.911
+search        137.2968     11.860     11.576      0.000     113.748     160.845
+social         26.9981      4.758      5.675      0.000      17.552      36.444
+print          28.8309      5.856      4.924      0.000      17.204      40.457
+==============================================================================
+Omnibus:                        0.020   Durbin-Watson:                   1.984
+Prob(Omnibus):                  0.990   Jarque-Bera (JB):                0.146
+Skew:                          -0.015   Prob(JB):                        0.929
+Kurtosis:                       2.819   Cond. No.                     1.00e+04
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+[2] The condition number is large,  1e+04. This might indicate that there are
+strong multicollinearity or other numerical problems.

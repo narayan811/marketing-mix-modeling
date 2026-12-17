@@ -1,0 +1,48 @@
+{
+  "params": {
+    "tv": {
+      "decay": 0.7,
+      "half_sat": 60.0,
+      "beta": 120.0,
+      "mean_spend": 40.0
+    },
+    "search": {
+      "decay": 0.2,
+      "half_sat": 25.0,
+      "beta": 80.0,
+      "mean_spend": 20.0
+    },
+    "social": {
+      "decay": 0.4,
+      "half_sat": 20.0,
+      "beta": 45.0,
+      "mean_spend": 15.0
+    },
+    "print": {
+      "decay": 0.3,
+      "half_sat": 30.0,
+      "beta": 20.0,
+      "mean_spend": 8.0
+    }
+  },
+  "base_sales": 500.0,
+  "noise_sd": 8.0,
+  "media_contribution_total": {
+    "tv": 8050.316035702941,
+    "search": 4035.688801573039,
+    "social": 2505.5006028350585,
+    "print": 461.03339557991984
+  },
+  "roi": {
+    "tv": 1.9351721239670532,
+    "search": 1.9402350007562688,
+    "social": 1.6060901300224735,
+    "print": 0.5541266773797113
+  },
+  "marginal_roi": {
+    "tv": 0.6300953856673065,
+    "search": 0.9650161131769261,
+    "social": 0.7160650798844833,
+    "print": 0.34782611484816156
+  }
+}
